@@ -1,0 +1,16 @@
+{
+  "name": "workerd-rpc-do-crash-repro",
+  "private": true,
+  "description": "Minimal reproduction: WorkerEntrypoint RPC crashes when worker co-exports a DurableObject class",
+  "scripts": {
+    "deploy:worker-b": "cd worker-b && npx wrangler deploy",
+    "deploy:worker-a": "cd worker-a && npx wrangler deploy",
+    "deploy": "npm run deploy:worker-b && npm run deploy:worker-a",
+    "test": "echo 'Deploy both workers then: curl <worker-a>/rpc (crashes) vs curl <worker-a>/fetch (works)'"
+  },
+  "devDependencies": {
+    "wrangler": "^4.77.0",
+    "@cloudflare/workers-types": "^4.20250312.0",
+    "typescript": "^5.7.0"
+  }
+}

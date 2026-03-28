@@ -1,0 +1,11 @@
+name = "worker-b"
+main = "src/index.ts"
+compatibility_date = "2025-09-15"
+
+[[durable_objects.bindings]]
+name = "MY_DO"
+class_name = "MyDO"
+
+[[migrations]]
+tag = "v1"
+new_classes = ["MyDO"]
